@@ -56,27 +56,37 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const maintenanceMode = process.env.MAINTENANCE_MODE === "true";
+
   return (
     <html lang="en-GH" className={nunito.variable}>
-      <body className="flex min-h-dvh flex-col pb-[calc(3.5rem+env(safe-area-inset-bottom))] font-sans md:pb-0">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:font-bold focus:text-brand-800"
-        >
-          Skip to main content
-        </a>
-        <JsonLd data={hospitalSchema()} />
-        <Header />
+      <body className={`flex min-h-dvh flex-col font-sans ${maintenanceMode ? "" : "pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0"}`}>
+        {!maintenanceMode && (
+          <>
+            <a
+              href="#main"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:font-bold focus:text-brand-800"
+            >
+              Skip to main content
+            </a>
+            <JsonLd data={hospitalSchema()} />
+            <Header />
+          </>
+        )}
         <main id="main" className="flex-1">
           {children}
         </main>
-        <Footer />
-        <MobileActionBar />
-        <FloatingWhatsApp />
-        <CookieBanner />
-        <RevealObserver />
-        <Analytics />
-        <SpeedInsights />
+        {!maintenanceMode && (
+          <>
+            <Footer />
+            <MobileActionBar />
+            <FloatingWhatsApp />
+            <CookieBanner />
+            <RevealObserver />
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
       </body>
     </html>
   );
