@@ -5,7 +5,7 @@ import { WhatsAppIcon } from "./Icons";
 import { TrackedLink } from "./TrackedLink";
 import { BookAppointmentLink } from "./BookAppointmentLink";
 
-/** Fixed bottom bar on phones: Call · WhatsApp · Book. */
+/** Fixed bottom bar on phones: Call, Book, WhatsApp. */
 export function MobileActionBar() {
   const item = "flex flex-1 flex-col items-center justify-center gap-0.5 py-2 text-sm font-bold no-underline min-h-14";
   return (
@@ -17,6 +17,10 @@ export function MobileActionBar() {
         <Phone aria-hidden="true" className="size-6" />
         Call
       </TrackedLink>
+      <BookAppointmentLink location="mobile_action_bar" className={`${item} bg-brand-600 text-white`}>
+        <CalendarCheck aria-hidden="true" className="size-6" />
+        Book
+      </BookAppointmentLink>
       <TrackedLink
         event="whatsapp_click"
         location="mobile_bar"
@@ -28,10 +32,6 @@ export function MobileActionBar() {
         <WhatsAppIcon className="size-6" />
         WhatsApp
       </TrackedLink>
-      <BookAppointmentLink location="mobile_action_bar" className={`${item} bg-brand-600 text-white`}>
-        <CalendarCheck aria-hidden="true" className="size-6" />
-        Book
-      </BookAppointmentLink>
     </nav>
   );
 }
