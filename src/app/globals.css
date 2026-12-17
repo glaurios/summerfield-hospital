@@ -1,26 +1,133 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Brand tokens: from the original site's Astra palette + the Summerfield logo. */
+@theme {
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-50: #eef3fd;
+  --color-brand-100: #dbe6fb;
+  --color-brand-200: #98b4f2;
+  --color-brand-500: #2563d6;
+  --color-brand-600: #1646b3; /* primary – 8.1:1 on white */
+  --color-brand-700: #123a94;
+  --color-brand-800: #0e2b6f; /* dark */
+  --color-brand-900: #0a1f50;
+
+  --color-sky: #1e9ad6; /* logo hand */
+  --color-leaf: #2e9e4f; /* logo figure */
+  --color-sun: #f2b51c; /* logo figure */
+  --color-ring: #c0464a; /* logo ring */
+
+  --color-emergency: #b91c1c; /* 6.5:1 with white text */
+  --color-whatsapp: #128c4a; /* darker WhatsApp green: 4.9:1 with white text */
+
+  --color-ink: #13203b;
+  --color-muted: #475569; /* 7.5:1 on white */
+  --color-surface: #f5f8fd;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    font-size: 106.25%; /* 17px base for readability */
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-white text-ink antialiased;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-brand-900 font-extrabold tracking-tight;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a {
+    @apply underline-offset-4;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-sun);
+    outline-offset: 2px;
+    border-radius: 4px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+}
+@utility eyebrow {
+  @apply text-sm font-bold uppercase tracking-[0.14em] text-brand-600;
+}
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-bold no-underline transition-colors duration-200;
+}
+@utility btn-primary {
+  @apply btn bg-brand-600 text-white hover:bg-brand-800;
+}
+@utility btn-outline {
+  @apply btn border-2 border-brand-600 text-brand-700 hover:bg-brand-50;
+}
+@utility btn-white {
+  @apply btn bg-white text-brand-800 hover:bg-brand-50;
+}
+@utility btn-whatsapp {
+  @apply btn bg-whatsapp text-white hover:bg-[#0d6e3a];
+}
+@utility card {
+  @apply rounded-2xl border border-slate-200 bg-white p-6 shadow-sm;
+}
+
+@layer components {
+  .prose-page p {
+    @apply mb-4 text-lg text-ink;
+  }
+  .prose-page h2 {
+    @apply mt-10 mb-3 text-2xl;
+  }
+  .prose-page h3 {
+    @apply mt-6 mb-2 text-xl;
+  }
+  .prose-page ul {
+    @apply mb-4 list-disc space-y-1 pl-6 text-lg;
+  }
+  .prose-page a {
+    @apply font-semibold text-brand-600 underline;
+  }
+}
+
+/* Minimal reveal-on-scroll. Content is visible by default (no-JS safe);
+   the hidden state is only applied once JS marks <html data-reveal>. */
+html[data-reveal] .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.6s ease-out;
+}
+html[data-reveal] .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  html[data-reveal] .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
