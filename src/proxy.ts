@@ -8,12 +8,18 @@ const known = new Set(services.map((s) => s.slug));
  * Return a real 404 for unknown service slugs so search engines don't see soft 404s.
  */
 export function proxy(request: NextRequest) {
-  const slug = request.nextUrl.pathname.split("/")[2];
+  const pathname = request.nextUrl.pathname;
+
+  if (process.env.MAINTENANCE_MODE === "true" && pathname !== "/maintenance") {
+    return NextResponse.rewrite(new URL("/maintenance", request.url), { status: 503 });
+  }
+
+  const slug = pathname.split("/")[2];
   if (slug && !known.has(slug)) {
     return NextResponse.rewrite(new URL("/_not-found", request.url), { status: 404 });
   }
 }
 
 export const config = {
-  matcher: "/services/:slug",
+  matcher: ["/((?!api|_next/static|_next/image|.*\\..*).*)"],
 };
